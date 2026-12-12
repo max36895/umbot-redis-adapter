@@ -1,0 +1,14 @@
+.idea
+.github
+src
+tests
+scripts
+coverage
+logs
+jest.config.js
+tsconfig.json
+tsconfig.test.json
+eslint.config.js
+.prettierrc
+.prettierignore
+package-lock.json

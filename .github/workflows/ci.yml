@@ -1,0 +1,64 @@
+name: CI
+
+on:
+    push:
+        branches: ['main']
+    pull_request:
+        branches: ['main']
+
+permissions:
+    contents: read
+
+jobs:
+    test:
+        name: Node ${{ matrix.node }}
+        runs-on: ubuntu-latest
+        strategy:
+            fail-fast: false
+            matrix:
+                # 20.20.2 — минимальная версия из engines: проверяем именно её
+                node: ['20.20.2', '22', '24']
+        services:
+            redis:
+                image: redis:7
+                ports:
+                    - 6379:6379
+                options: >-
+                    --health-cmd "redis-cli ping"
+                    --health-interval 10s
+                    --health-timeout 5s
+                    --health-retries 5
+        steps:
+            # Адаптер требует ещё не опубликованный umbot ^3.2.0: CI собирает
+            # соседний checkout и подставляет его только на время прогона.
+            - uses: actions/checkout@v4
+              with:
+                  path: adapter
+            - uses: actions/checkout@v4
+              with:
+                  repository: max36895/universal_bot-ts
+                  ref: v-3.2.0
+                  path: universal_bot-ts
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: ${{ matrix.node }}
+            - run: npm install
+              working-directory: universal_bot-ts
+            - run: npm run build
+              working-directory: universal_bot-ts
+            - run: npm install --no-save umbot@file:../universal_bot-ts
+              working-directory: adapter
+            - run: npm run check
+              working-directory: adapter
+            - run: npm run build
+              working-directory: adapter
+            - run: npm test
+              working-directory: adapter
+            # Проверка на живом Redis: контракт, составной ключ и сценарий бота
+            - run: npm run live
+              working-directory: adapter
+              env:
+                  REDIS_URL: redis://127.0.0.1:6379/15
+            # Пакет должен загружаться через require() на каждой версии Node
+            - run: node -e "const { RedisAdapter } = require('./dist'); new RedisAdapter();"
+              working-directory: adapter

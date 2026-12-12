@@ -1,0 +1,90 @@
+{
+    "name": "umbot-redis-adapter",
+    "version": "1.0.0",
+    "description": "Redis database adapter for the umbot TypeScript framework: shared user state, tokens and message history for multi-instance Telegram, VK and web bots.",
+    "keywords": [
+        "umbot",
+        "universal-bot",
+        "redis",
+        "ioredis",
+        "database",
+        "db-adapter",
+        "storage",
+        "session",
+        "telegram-bot",
+        "typescript",
+        "bot-framework"
+    ],
+    "author": {
+        "name": "Maxim-M",
+        "email": "maximco36895@yandex.ru",
+        "url": "https://github.com/max36895"
+    },
+    "license": "MIT",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "type": "commonjs",
+    "homepage": "https://github.com/max36895/umbot-redis-adapter#readme",
+    "bugs": {
+        "url": "https://github.com/max36895/umbot-redis-adapter/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/max36895/umbot-redis-adapter.git"
+    },
+    "scripts": {
+        "build": "tsc",
+        "test": "jest",
+        "test:coverage": "jest --coverage",
+        "bt": "npm run build && npm run test",
+        "live": "npm run build && node scripts/live-check.js",
+        "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "prettier": "prettier --write .",
+        "prettier:check": "prettier --check .",
+        "check": "npm run prettier:check && npm run typecheck && npm run lint",
+        "prepack": "npm run build",
+        "deploy": "npm publish"
+    },
+    "engines": {
+        "node": ">=20.20.2"
+    },
+    "files": [
+        "dist",
+        "README.md",
+        "LICENSE.md"
+    ],
+    "peerDependencies": {
+        "umbot": "^3.2.0"
+    },
+    "dependencies": {
+        "ioredis": "^5.11.1"
+    },
+    "devDependencies": {
+        "@eslint/js": "^10.0.1",
+        "@types/jest": "^30.0.0",
+        "@types/node": "^20.19.30",
+        "eslint": "^10.2.0",
+        "eslint-config-prettier": "^10.1.8",
+        "eslint-plugin-security": "^4.0.0",
+        "globals": "^17.4.0",
+        "jest": "^30.3.0",
+        "prettier": "^3.8.1",
+        "ts-jest": "^29.4.9",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "^8.60.0",
+        "umbot": "^3.2.0"
+    },
+    "funding": {
+        "type": "individual",
+        "url": "https://boosty.to/max36895/donate"
+    },
+    "maintainers": [
+        {
+            "name": "max36895",
+            "email": "maximco36895@yandex.ru",
+            "url": "https://github.com/max36895"
+        }
+    ]
+}
